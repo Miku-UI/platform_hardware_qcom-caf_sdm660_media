@@ -514,7 +514,8 @@ struct venc_ltruse {
     unsigned long   ltr_frames;
 };
 
-typedef struct encoder_meta_buffer_payload_type {
+typedef union encoder_meta_buffer_payload_type {
+    LEGACY_CAM_METADATA_TYPE cam; // Ensures proper alignment
     char data[sizeof(LEGACY_CAM_METADATA_TYPE) + sizeof(int)];
 } encoder_meta_buffer_payload_type;
 
@@ -728,6 +729,7 @@ class omx_video: public qc_omx_component
         bool async_thread_created;
         bool msg_thread_created;
         volatile bool msg_thread_stop;
+        volatile bool is_c2d_reqd;
 
         OMX_U8 m_nkind[128];
 
